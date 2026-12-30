@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#08080c">
+    <title>Dasari Sathwik — ECE, AI/ML, Robotics, VLSI</title>
+    <meta name="description"
+        content="Portfolio of Dasari Sathwik, ECE student in Hyderabad building with AI, robotics and VLSI.">
+    <style>
+        :root {
+            --bg: #08080c;
+            --ink: #fff;
+            --mute: #a9a9b8;
+            --blue: #4d8dff;
+            --vio: #9b6bff;
+            --line: rgba(255, 255, 255, .115)
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font: 16px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+            overflow-x: hidden
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        button,
+        input,
+        textarea {
+            font: inherit;
+            color: inherit
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--blue);
+            outline-offset: 3px
+        }
+
+        .nav {
+            position: fixed;
+            z-index: 20;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(1120px, calc(100% - 24px));
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px 10px 20px;
+            border-radius: 18px;
+            background: rgba(22, 22, 34, .45);
+            backdrop-filter: blur(18px) saturate(170%);
+            -webkit-backdrop-filter: blur(18px) saturate(170%);
+            border: 1px solid rgba(255, 255, 255, .14);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 12px 40px rgba(0, 0, 0, .4)
+        }
+
+        .brand {
+            font-weight: 700;
+            letter-spacing: -.05em;
+            font-size: 19px
+        }
+
+        .links {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+            font-size: 14px
+        }
+
+        .links a {
+            padding: 7px 11px;
+            border-radius: 10px;
+            color: var(--mute)
+        }
+
+        .links a:hover,
+        .links a.on {
+            color: #fff;
+            background: rgba(255, 255, 255, .1)
+        }
+
+        .links a.cv {
+            background: #fff;
+            color: #111
+        }
+
+        .burger {
+            display: none;
+            background: #fff;
+            color: #111;
+            border: 0;
+            border-radius: 9px;
+            padding: 6px 14px
+        }
+
+        .hero {
+            position: relative;
+            isolation: isolate;
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 110px 4vw 40px;
+            overflow: hidden
+        }
+
+        .hero video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -3;
+            filter: hue-rotate(195deg) saturate(1.2);
+            opacity: .75
+        }
+
+        .hero:after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            background: linear-gradient(180deg, rgba(8, 8, 12, .6), transparent 40%, var(--bg))
+        }
+
+        .grid {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            display: grid;
+            grid-template-columns: repeat(24, 1fr);
+            pointer-events: none
+        }
+
+        .grid i {
+            border-right: 1px solid rgba(255, 255, 255, .035)
+        }
+
+        .tri {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 12px;
+            letter-spacing: -.03em
+        }
+
+        h1 {
+            font-size: clamp(56px, 15.5vw, 230px);
+            line-height: .86;
+            letter-spacing: -.055em;
+            text-align: center;
+            margin: 24px 0
+        }
+
+        h1 span {
+            display: block;
+            animation: rise 1s cubic-bezier(.16, 1, .3, 1) both
+        }
+
+        h1 span+span {
+            animation-delay: .12s
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(.4em)
+            }
+        }
+
+        .lead {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            flex-wrap: wrap;
+            gap: 20px
+        }
+
+        .lead p {
+            font-size: clamp(18px, 2vw, 26px);
+            line-height: 1.3;
+            max-width: 520px
+        }
+
+        .lead small {
+            display: block;
+            font-size: 14px;
+            color: var(--mute);
+            margin-top: 8px
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 9px 18px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, .05);
+            cursor: pointer;
+            font-size: 14px
+        }
+
+        .btn:hover {
+            border-color: var(--blue)
+        }
+
+        .btn.w {
+            background: #fff;
+            color: #111
+        }
+
+        section {
+            max-width: 1120px;
+            margin: auto;
+            padding: 80px 20px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        h2 {
+            font-size: clamp(32px, 5vw, 58px);
+            letter-spacing: -.05em;
+            line-height: 1;
+            margin-bottom: 32px
+        }
+
+        h3 {
+            letter-spacing: -.02em;
+            line-height: 1.25;
+            margin-bottom: 8px
+        }
+
+        p,
+        li,
+        .m {
+            color: var(--mute)
+        }
+
+        .two {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+            gap: 18px
+        }
+
+        .card {
+            background: rgba(255, 255, 255, .035);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 22px;
+            transition: border-color .2s, transform .2s
+        }
+
+        .card:hover {
+            border-color: var(--vio);
+            transform: translateY(-3px)
+        }
+
+        .about p {
+            margin-bottom: 14px
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            list-style: none;
+            margin: 10px 0
+        }
+
+        .tags li {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 2px 10px;
+            font-size: 13px;
+            color: #dcdce6
+        }
+
+        .feat h3 {
+            font-size: 34px
+        }
+
+        .tl {
+            border-left: 2px solid var(--blue);
+            padding-left: 22px
+        }
+
+        form {
+            display: grid;
+            gap: 10px
+        }
+
+        input,
+        textarea {
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 11px;
+            width: 100%
+        }
+
+        dialog {
+            margin: auto;
+            max-width: min(520px, 92vw);
+            background: #14141f;
+            color: #fff;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 26px
+        }
+
+        dialog::backdrop {
+            background: rgba(0, 0, 0, .7)
+        }
+
+        footer {
+            padding: 30px;
+            text-align: center;
+            color: var(--mute);
+            font-size: 14px
+        }
+
+        .top {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 15;
+            display: none;
+            background: #181824
+        }
+
+        .glow {
+            position: fixed;
+            width: 360px;
+            height: 360px;
+            margin: -180px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(77, 141, 255, .09), transparent 65%);
+            pointer-events: none;
+            left: -999px;
+            top: 0
+        }
+
+        .rv {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: .6s
+        }
+
+        .rv.in {
+            opacity: 1;
+            transform: none
+        }
+
+        @media(max-width:900px) {
+            .burger {
+                display: block
+            }
+
+            .links {
+                display: none;
+                position: absolute;
+                top: calc(100% + 8px);
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                padding: 10px;
+                border-radius: 16px;
+                background: rgba(18, 18, 30, .95);
+                border: 1px solid var(--line)
+            }
+
+            .links.open {
+                display: flex
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important
+            }
+
+            .rv {
+                opacity: 1;
+                transform: none
+            }
+
+            .glow {
+                display: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="nav" aria-label="Main"><a class="brand" href="#home">Sathwik.</a><button class="burger"
+            aria-expanded="false">Menu</button>
+        <div class="links"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a
+                href="#projects">Projects</a><a href="#achievements">Achievements</a><a
+                href="#education">Education</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a><a
+                class="cv" href="#" data-cv>Resume</a></div>
+    </nav>
+    <div class="glow" aria-hidden="true"></div>
+    <main>
+        <header class="hero" id="home"><video
+                src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261005_143740_52dbf3ef-ea20-4594-a1ad-91d6c2970159.mp4"
+                autoplay muted loop playsinline aria-hidden="true"></video>
+            <div class="grid" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="tri"><span>AI and machine learning</span><span>Robotics and embedded</span><span>VLSI
+                    design</span></div>
+            <h1 aria-label="Dasari Sathwik"><span>DASARI</span><span>SATHWIK</span></h1>
+            <div class="lead">
+                <p>Building Intelligent Technology. Engineering Tomorrow.<small>Electronics &amp; Communication
+                        Engineering Student | AI/ML | Robotics | VLSI<br>Hyderabad, Telangana, India</small></p>
+                <div class="row"><a class="btn w" href="#projects">View My Work</a><a class="btn" href="#"
+                        data-cv>Download Resume</a><a class="btn" href="#contact">Contact Me</a><a class="btn"
+                        data-l="github">GitHub</a><a class="btn" data-l="linkedin">LinkedIn</a></div>
+            </div>
+        </header>
+        <section id="about">
+            <h2>About me</h2>
+            <div class="two">
+                <div class="about" id="bio"></div>
+                <div class="two" id="interests"></div>
+            </div>
+        </section>
+        <section id="skills">
+            <h2>Tech stack</h2>
+            <div class="two" id="sk"></div>
+        </section>
+        <section id="projects">
+            <h2>Featured projects</h2>
+            <div class="two" id="pr"></div>
+        </section>
+        <section id="achievements">
+            <h2>Achievements</h2>
+            <div class="two" id="ac"></div>
+        </section>
+        <section id="education">
+            <h2>Education</h2>
+            <div class="tl">
+                <h3>B.Tech, Electronics and Communication Engineering</h3>
+                <p>CMR Institute of Technology, Hyderabad<br>Currently in 2nd year, expected graduation
+                    2029<br>First-year CGPA: 7.6/10</p>
+            </div>
+        </section>
+        <section id="certificates">
+            <h2>Certifications and learning</h2>
+            <div class="two" id="ce"></div>
+        </section>
+        <section id="contact">
+            <h2>Let’s build something</h2>
+            <div class="two">
+                <div>
+                    <p>Open to hackathon teams, projects and opportunities in AI, robotics and semiconductors.</p>
+                    <ul class="tags" id="ct"></ul>
+                </div>
+                <form><input name="n" aria-label="Your name" placeholder="Your name" required minlength="2"><input
+                        name="e" type="email" aria-label="Your email" placeholder="Your email" required><textarea
+                        name="m" rows="5" aria-label="Message" placeholder="Message (at least 10 characters)" required
+                        minlength="10"></textarea><button class="btn w">Open email draft</button>
+                    <p id="st" role="status"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer>Dasari Sathwik, Hyderabad</footer><a class="btn top" href="#home">Back to top</a>
+    <dialog></dialog>
+    <script>
+        const DATA = {
+            name: "Dasari Sathwik", email: "dasarisathwik27@gmail.com", phone: "+91 7995481525", github: "https://github.com/sathwik-luffy", linkedin: "https://www.linkedin.com/in/dasari-sathwik-1830b922a/",
+            bio: ["I’m Dasari Sathwik, an Electronics and Communication Engineering student at CMR Institute of Technology, Hyderabad, passionate about building technology that solves real-world problems.", "My interests span Artificial Intelligence, Machine Learning, Robotics, Embedded Systems and VLSI Design. I enjoy experimenting with new technologies, developing practical projects and participating in hackathons where I can transform ideas into working solutions.", "Through hackathons and collaborative projects, I have gained experience in technical development, problem-solving, teamwork and leadership. I am particularly interested in the intersection of AI and physical systems, where intelligent software meets real-world hardware.", "My long-term ambition is to contribute to advanced engineering technologies, develop innovative products and build impactful solutions in AI, robotics and semiconductor technology."],
+            interests: [["AI and ML", "Developing intelligent applications and exploring advanced AI systems."], ["VLSI and semiconductors", "RTL design, Verilog HDL, digital electronics and verification."], ["Robotics", "Embedded systems, intelligent robots and hardware-software integration."], ["Physical AI", "Combining AI with real-world hardware and autonomous systems."], ["Entrepreneurship", "A long-term ambition to build a robotics and Physical AI startup."]],
+            skills: {"Programming": "C,C++,Python,Java,JavaScript", "Web development": "HTML,CSS,JavaScript", "Artificial intelligence": "Machine Learning,Reinforcement Learning,PyTorch,Hugging Face,AI application development", "VLSI and digital electronics": "Verilog HDL (basic),RTL Design,Digital Logic Design,Half and Full Adder,Multiplexers and Demultiplexers,Flip-Flops,Counters,Testbench Development,Behavioral Simulation", "Backend": "Python,Flask,FastAPI", "Robotics and embedded": "ESP32,Arduino,Sensors,Motor Control,Embedded Systems", "Tools": "Xilinx Vivado,Git,GitHub,VS Code"},
+            projects: [
+                {t: "PRAYANAM", a: "Winner, Google Gemma Hackathon, $450 prize", d: "A trip planner for Hyderabad that helps commuters compare routes across RTC buses and Metro by cost, speed and convenience. Built by a four-member team.", k: "Gemma 4,TypeScript,AI application development", c: "Technical Lead: technical leadership, collaboration and problem-solving.", u: "https://github.com/sathwik-luffy/prayanam_AI_guid"},
+                {t: "Drug Interaction RL Environment", a: "Reinforcement learning, Scaler School of Technology / Meta", d: "An OpenEnv-compliant environment for training AI agents to review prescriptions and detect dangerous drug interactions.", k: "Python,OpenEnv,Reinforcement Learning", c: "", u: "https://github.com/sathwik-luffy/drug-interaction-env"},
+                {t: "Healthcare AI Dashboard", a: "CMRIT Glitch", d: "An AI-oriented healthcare dashboard concept designed around hospital information and intelligent monitoring.", k: "Python,Flask", c: "", u: ""},
+                {t: "Student Learning Platform", a: "HackForge", d: "A student-oriented digital learning platform for student learning and digital education, built as a team hackathon project.", k: "", c: "", u: ""}],
+            awards: [["Google Gemma Hackathon Winner", "PRAYANAM. Prize: $450."], ["Robothon 2026, First Prize", "Team KALAM’S CREW. ₹5,000 prize. Main poster design lead."], ["8 hackathons", "Participation including one win and one runner-up finish."]],
+            certs: ["NPTEL Python for Data Science", "IBM Internship Certificate", "Problem Solving with C", "Reinforcement Learning"]
+        };
+        const $ = q => document.querySelector(q), $$ = q => document.querySelectorAll(q), tags = a => '<ul class="tags">' + a.split(',').map(x => `<li>${x}</li>`).join('') + '</ul>';
+        const card = (h, p) => `<article class="card rv"><h3>${h}</h3><p>${p}</p></article>`;
+        $('#bio').innerHTML = DATA.bio.map(x => `<p>${x}</p>`).join('');
+        $('#interests').innerHTML = DATA.interests.map(x => card(...x)).join('');
+        $('#sk').innerHTML = Object.entries(DATA.skills).map(([k, v]) => `<article class="card rv"><h3>${k}</h3>${tags(v)}</article>`).join('');
+        $('#pr').innerHTML = DATA.projects.map((p, i) => `<article class="card rv${i ? '' : ' feat'}"><h3>${p.t}</h3><p><b>${p.a}</b></p><p>${p.d}</p>${p.k ? tags(p.k) : ''}<p>${p.c}</p><div class="row" style="margin-top:14px"><button class="btn w" data-i="${i}">View Project</button>${p.u ? `<a class="btn" href="${p.u}" target="_blank" rel="noopener">GitHub</a>` : ''}</div></article>`).join('');
+        $('#ac').innerHTML = DATA.awards.map(x => card(...x)).join('');
+        $('#ce').innerHTML = DATA.certs.map(c => `<article class="card rv"><h3>${c}</h3></article>`).join('');
+        $$('[data-l]').forEach(a => {a.href = DATA[a.dataset.l]; a.target = '_blank'; a.rel = 'noopener'});
+        $('#ct').innerHTML = [['mailto:' + DATA.email, DATA.email], ['tel:' + DATA.phone.replace(/ /g, ''), DATA.phone], [DATA.github, 'GitHub'], [DATA.linkedin, 'LinkedIn']].map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('');
+        $$('[data-cv]').forEach(a => {a.href = 'data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA3IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgNyAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0F1dGhvciAoXChhbm9ueW1vdXNcKSkgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MTIzMDE1MzYxMCswMCcwMCcpIC9DcmVhdG9yIChcKHVuc3BlY2lmaWVkXCkpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MTIzMDE1MzYxMCswMCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0IChcKHVuc3BlY2lmaWVkXCkpIC9UaXRsZSAoRGFzYXJpIFNhdGh3aWsgUmVzdW1lKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0NvdW50IDEgL0tpZHMgWyA0IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKOCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAxODE2Cj4+CnN0cmVhbQpHYXRVMzswMV9UJjpWcy9mUztZUFNmdWBPSkVvaiJKPDFQTDIicCJhUkNpZjBaLjZwWUNXWCxeZGlbSjROLGQ4V0YvPic8IWssYzxwPSRNLlkkTDhOVDUtWy8nXTpIa01uJzR1I0poWHByRCJHZC0tVXRJNUw4LUBiMkVWXF9kUjE3KU5YQG9dWz0sR28oV1djRm5ha2FfJV03XmkvVUpaY1NMLi1fNFlsNmlmdSwhJltcRSdPZHB0dUZSayxLU087bE8iUSlURG9kXGJwPThbQ1M/bmFiT15hZkZuL21YcykiamkublFFJmBmKXVeXFBLXmhlYzt0cTpxTiV0KlA0UXFqXUpOKEBQTWV0aydaNj4+NCFUY19mNyQlYzs2IS9SMDZzKTFtOFsxITAvcD5uJF1RZWhaK3BjSzQnOS9CYDJqcTAoMU1CazVnZWs4ZSkxLFtHMF9bUTJxUztxQ2ZaNCxgNzdCYShQRzBOKGpsZ3I2W3NwKyVYJWtwdGAuOGYoVSFCS0JUYFFEXlw8Xmk0aSVNXSRiWEJZWFYpXTNvIjRzUzhcLnFVbD8iYVQ5JlBOPE5cVyIhbUk6U2xVRSw1LylfcTZkSVlOcTAwMFBAckVtNEJWRT5pMlYxKyg8ZzRdUHRLUmBXUU9FbyZpNGxjO2VCQD9MTD5MW290NTtaQE9USWVhQ2RmazsoPVNSTmE3KG0xKSJjL1wiOUU1KCU8V14iJXJSJWZBX2Q4YnFWKzNRbExoLF40Mk9Vc0YsYiZVZ05dQWduSmsvWl9DRj1zPmBacyZMXCdkQ1dMUThcR1hIUCYnZDQ2Ok5wZ1RkZi5VVkJWZ1M2KjNcRlRZPWZqVShDQDhHRWRxU1I+OTombmAnQ2spck9gR2xfOTI0T3RrMFA4MCspUW1hWGU0TiohPDVfKmhkanJWJSVHZnBxKCNkX0UzXyZpJGEpOVUrK05vSlkkQlg8OSYtPUE1KE5kK1QmTV9NPDIrKDUjRF5AUFEjOVxyM25aMGFtX1coUEckLEQ8OyNicWMicFRlc1pdQUpucFpscU5eMlNtN3FCbGlmWENiY0VkLWBNODhUM1pHPDRoPHMsSnAjMSJPMW9tPCxJXD1zOlRBaGtiLDUhSGwvN25qN0BxYUFoPE9tbjNia1VnLkFtRUBSZjpcXXUhNF4kWiNLJzNcPyJFPmVKO0hOOVZkZ1xgZCVtWlRabF5pbGBiRzBYcWwkdVFgUChxOEllLk5jciQ5V2BzSV8oRjtyYDNhJTJFRlphMWQyTG4rPTA3RlplbFRYWGZsXWlTazRTUERqW3NUTWRrX15db085XGc1K28yXSkscEY3N1s3WHAidTpBcXUuMEpXT0RLVWpTLWNvYW0pVTsmJD0vTyNaRC1qO1Q+NkQlOEJjUUFKNzdpO0Y5OjYjQDVEa3Aoci06biVdJl9xQXMwLDtyQ1QpOi9hKShjakFDWzc0WSZvO1w1QzhCWmU+QmI9R0FPUWhWTj0nJzwoQFhQZG1IJ1QvNEE9XSpaS0NwcGlVK25JMVlWdXEpY1BpQSk8QWtdRkhPJmxNRmc4bFdXVVdEMmgmUlEkOlAtaEpBcDRpJWZnQ1lMKUduRk5vYStRdXNOVWRRbDlfJD9SXCtYLyhSYmxZRmJrSFNRTFAtbVM1PjRuMVlAZG1HMExRSkpdL0QyQF5MVT0lPGMsYCFCKjxrN0g9TTo1M1tgLFM3b0tZRSU3O1ltJnAhaW1rU0g/SVdiZmpGZTBXY1tlWXAiVigoajt1J0chXSJBPExKR1AsYXFwcmxLInA1bWMuN0JOMFBFRU1jSmhQMnQhaygzK0IrJUgpc3MqQD1nQSFoWC9MKiMyb0VVU0pBNjxEZV1lNkNNVzRlJEsvcGVWdCdGYDtDOkoxPj1QTSFNc0FmMVc3Y3A9JHFpUyQxLyUlRCduNj9cYDRNNV4rUS5IWFcjZEMwYXNdVzFta1M9Yjw0WEhVKy43ZUgpUSUnLHI4SnQyTztuNkRZXWxack1pcTlcL0xoV1hAbEshIlAkc3MkQmlPRzplXUhCKUNiMl9OQmRIXiRSW3BfP3QycDVKbzEyMEVaVk5yKUQwQ0w0VDllUnBjW2NVKj1lZHIkaDQzSCsjVXJrMHVjWzZyRFIoci8vQz43X3FHcVwlUV5LLSlANipiRTlXVi1uYWc6SjVXbUIxXjJ1PTJOL0xYPyMjO1leN0EwRXJMclkwJE1CNVwzSi5ZNkJFOEhEXEdOckQqNzZJUmJVLT0xSVoxSkRrKTQ8LidAPkpiOj1sXTNubixJND00MSkjWi03T3QzJEpXJy5vWjVUY1RvWEEpSFVKTVNHQzNaKSU0SCt0PGI2bXAuYCJUIl1wQ0FNIUMhVzxmbEIkQGZudTo0OXM9ZlJeQGozUkU6c2g9MmlSI34+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgOQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEwMiAwMDAwMCBuIAowMDAwMDAwMjA5IDAwMDAwIG4gCjAwMDAwMDAzMjEgMDAwMDAgbiAKMDAwMDAwMDUyNCAwMDAwMCBuIAowMDAwMDAwNTkyIDAwMDAwIG4gCjAwMDAwMDA4ODAgMDAwMDAgbiAKMDAwMDAwMDkzOSAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzxiOTIxMGRhNzY5N2IzOWJlN2Y2ZThhMDQxNjRhMmFiMj48YjkyMTBkYTc2OTdiMzliZTdmNmU4YTA0MTY0YTJhYjI+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDYgMCBSCi9Sb290IDUgMCBSCi9TaXplIDkKPj4Kc3RhcnR4cmVmCjI4NDYKJSVFT0YK'; a.download = 'Dasari_Sathwik_Resume.pdf'});
+        $('#pr').onclick = e => {const i = e.target.dataset.i; if (i === undefined) return; const p = DATA.projects[i], d = $('dialog'); d.innerHTML = `<h3>${p.t}</h3><p><b>${p.a}</b></p><p>${p.d}</p>${p.k ? tags(p.k) : ''}<p>${p.c}</p><form method="dialog"><button class="btn w">Close</button></form>`; d.showModal()};
+        $('#contact form').onsubmit = e => {e.preventDefault(); const f = e.target.elements; if (f.n.value.trim().length < 2 || f.m.value.trim().length < 10) {$('#st').textContent = 'Enter your name and a message of at least 10 characters.'; return } location.href = `mailto:${DATA.email}?subject=${encodeURIComponent('Portfolio message from ' + f.n.value)}&body=${encodeURIComponent(f.m.value + '\n\nReply to: ' + f.e.value)}`; $('#st').textContent = 'Send the draft from your email app to finish.'};
+        const b = $('.burger'), m = $('.links'), close = () => {m.classList.remove('open'); b.setAttribute('aria-expanded', false)};
+        b.onclick = () => b.setAttribute('aria-expanded', m.classList.toggle('open')); m.onclick = close; addEventListener('keydown', e => e.key === 'Escape' && close());
+        const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), {threshold: .1}); $$('.rv').forEach(x => io.observe(x));
+        addEventListener('scroll', () => {$('.top').style.display = scrollY > 600 ? 'block' : 'none'; let c = 'home'; $$('[id]:is(header,section)').forEach(s => {if (s.getBoundingClientRect().top < 200) c = s.id}); $$('.links a').forEach(a => a.classList.toggle('on', a.hash === '#' + c))}, {passive: true});
+        addEventListener('pointermove', e => {const g = $('.glow'); g.style.left = e.clientX + 'px'; g.style.top = e.clientY + 'px'});
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) $('video').pause();
+    </script>
+</body>
+
+</html>
